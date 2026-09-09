@@ -1,4 +1,4 @@
-﻿namespace FFXIVClientStructs.FFXIV.Component.GUI;
+namespace FFXIVClientStructs.FFXIV.Component.GUI;
 
 // Component::GUI::AtkToolTipManager
 //      Component::GUI::AtkEventListener
@@ -28,7 +28,7 @@ public unsafe partial struct AtkTooltipManager
     {
         [FieldOffset(0x0)] public AtkTooltipArgs AtkTooltipArgs;
         [FieldOffset(0x18)] public ushort ParentID; // same as IDs in addons
-        [FieldOffset(0x1A)] public AtkTooltipType Type;
+        [FieldOffset(0x1A)] public AtkTooltipManager.AtkTooltipType Type;
     }
 
     [FieldOffset(0x0)] public AtkEventListener AtkEventListener;
@@ -36,7 +36,7 @@ public unsafe partial struct AtkTooltipManager
     [FieldOffset(0x18)] public AtkStage* AtkStage;
 
     [MemberFunction("E8 ?? ?? ?? ?? 43 88 34 26")]
-    public partial void AddTooltip(AtkTooltipType type, ushort parentID, AtkResNode* targetNode,
+    public partial void AddTooltip(AtkTooltipManager.AtkTooltipType type, ushort parentID, AtkResNode* targetNode,
         AtkTooltipArgs* tooltipArgs);
 
     [MemberFunction("E8 ?? ?? ?? ?? 45 33 C9 45 8D 46 4A")]
