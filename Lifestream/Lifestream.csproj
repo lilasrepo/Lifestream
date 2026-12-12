@@ -2,7 +2,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <Authors>NightmareXIV</Authors>
-        <Version>2.6.0.1301</Version>
+        <Version>2.6.0.1302</Version>
     </PropertyGroup>
 
     <PropertyGroup>

@@ -424,7 +424,8 @@ public unsafe class CustomAliasCommand
             P.TaskManager.EnqueueTask(new DelayTask(this.Timeout));
         }
     }
-    public bool IsUsingTAForMovement() => UseTA && Svc.PluginInterface.InstalledPlugins.Any(x => x.Name == "TextAdvance" && x.IsLoaded);
+    // porting-note(api13): also match InternalName -- lilasrepo display names carry " [TC api13]", so a Name-only match never finds the plugin.
+    public bool IsUsingTAForMovement() => UseTA && Svc.PluginInterface.InstalledPlugins.Any(x => (x.InternalName == "TextAdvance" || x.Name == "TextAdvance") && x.IsLoaded);
 
     private bool WaitForMoveEndOrOccupied()
     {
