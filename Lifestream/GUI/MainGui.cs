@@ -21,7 +21,7 @@ internal class MainGui : ConfigWindow
                 CensorButton.Icon = !C.CensorConfig.Enabled ? FontAwesomeIcon.Eye : FontAwesomeIcon.EyeSlash;
             },
             IconOffset = new(1, 1),
-            ShowTooltip = () => ImGuiEx.Tooltip("Censor character names.")
+            ShowTooltip = () => ImGuiEx.Tooltip(TcLoc.T("Censor character names."))
         };
         TitleBarButtons.Add(CensorButton);
     }
@@ -30,13 +30,13 @@ internal class MainGui : ConfigWindow
     {
         PatreonBanner.DrawRight();
         ImGuiEx.EzTabBar("LifestreamTabs", PatreonBanner.Text,
-            ("Address Book", TabAddressBook.Draw, null, true),
-            ("House Registration", UIHouseReg.Draw, null, true),
-            ("Custom Alias", TabCustomAlias.Draw, null, true),
-            ("Utility", TabUtility.Draw, null, true),
-            ("Settings", UISettings.Draw, null, true),
-            ("Help", DrawHelp, null, true),
-            ("Debug", UIDebug.Draw, ImGuiColors.DalamudGrey3, true)
+            (TcLoc.L("Address Book"), TabAddressBook.Draw, null, true),
+            (TcLoc.L("House Registration"), UIHouseReg.Draw, null, true),
+            (TcLoc.L("Custom Alias"), TabCustomAlias.Draw, null, true),
+            (TcLoc.L("Utility"), TabUtility.Draw, null, true),
+            (TcLoc.L("Settings"), UISettings.Draw, null, true),
+            (TcLoc.L("Help"), DrawHelp, null, true),
+            (TcLoc.L("Debug"), UIDebug.Draw, ImGuiColors.DalamudGrey3, true)
             );
     }
 

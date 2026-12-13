@@ -21,11 +21,11 @@ public static unsafe class UIHouseReg
     {
         if(Player.Available)
         {
-            NuiTools.ButtonTabs([[new("Private House", DrawPrivate), new("Free Company House", DrawFC), new("Custom House", DrawCustom), new("Overview", DrawOverview)]]);
+            NuiTools.ButtonTabs([[new(TcLoc.L("Private House"), "Private House", DrawPrivate), new(TcLoc.L("Free Company House"), "Free Company House", DrawFC), new(TcLoc.L("Custom House"), "Custom House", DrawCustom), new(TcLoc.L("Overview"), "Overview", DrawOverview)]]);
         }
         else
         {
-            ImGuiEx.TextWrapped("Please log in to be able to create and edit registrations. ");
+            ImGuiEx.TextWrapped(TcLoc.T("Please log in to be able to create and edit registrations. "));
             DrawOverview();
         }
     }
@@ -45,7 +45,7 @@ public static unsafe class UIHouseReg
     {
         ImGuiEx.InputWithRightButtonsArea(() =>
         {
-            ImGui.InputTextWithHint("##search", "Search...", ref Search, 50);
+            ImGui.InputTextWithHint("##search", TcLoc.T("Search..."), ref Search, 50);
         }, () =>
         {
             ImGui.SetNextItemWidth(200f.Scale());
@@ -81,13 +81,13 @@ public static unsafe class UIHouseReg
                 {
                     NuiTools.RenderResidentialIcon((uint)priv.ResidentialDistrict.GetResidentialTerritory());
                     ImGui.SameLine();
-                    ImGuiEx.Text($"W{priv.Ward + 1}, P{priv.Plot + 1}{(priv.PathToEntrance.Count > 0 ? ", +path" : "")}");
+                    ImGuiEx.Text(TcLoc.T($"W{priv.Ward + 1}, P{priv.Plot + 1}{(priv.PathToEntrance.Count > 0 ? ", +path" : "")}"));
                     ImGui.TableNextColumn();
                     if(ImGuiEx.IconButton((FontAwesomeIcon)'\ue50b', "DelePrivate", enabled: ImGuiEx.Ctrl))
                     {
                         new TickScheduler(() => C.HousePathDatas.RemoveAll(z => z.IsPrivate && z.CID == charaData.CID));
                     }
-                    ImGuiEx.Tooltip("Remove private house registration. Hold CTRL and click.");
+                    ImGuiEx.Tooltip(TcLoc.T("Remove private house registration. Hold CTRL and click."));
                     if(priv.PathToEntrance.Count > 0)
                     {
                         ImGui.SameLine();
@@ -95,7 +95,7 @@ public static unsafe class UIHouseReg
                         {
                             priv.PathToEntrance.Clear();
                         }
-                        ImGuiEx.Tooltip("Remove path to private house. Hold CTRL and click.");
+                        ImGuiEx.Tooltip(TcLoc.T("Remove path to private house. Hold CTRL and click."));
                     }
 
                     ImGui.SameLine();
@@ -103,12 +103,12 @@ public static unsafe class UIHouseReg
                     {
                         Copy(EzConfig.DefaultSerializationFactory.Serialize(priv)!);
                     }
-                    ImGuiEx.Tooltip("Copy private registration data to clipboard");
+                    ImGuiEx.Tooltip(TcLoc.T("Copy private registration data to clipboard"));
                     ImGui.SameLine();
                 }
                 else
                 {
-                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, "Not registered");
+                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, TcLoc.T("Not registered"));
                     ImGui.TableNextColumn();
                 }
 
@@ -118,7 +118,7 @@ public static unsafe class UIHouseReg
                 {
                     ImportFromClipboard(charaData.CID, true);
                 }
-                ImGuiEx.Tooltip("Paste private registration data from clipboard");
+                ImGuiEx.Tooltip(TcLoc.T("Paste private registration data from clipboard"));
 
                 ImGui.TableNextColumn();
                 //delimiter
@@ -129,13 +129,13 @@ public static unsafe class UIHouseReg
                 {
                     NuiTools.RenderResidentialIcon((uint)fc.ResidentialDistrict.GetResidentialTerritory());
                     ImGui.SameLine();
-                    ImGuiEx.Text($"W{fc.Ward + 1}, P{fc.Plot + 1}{(fc.PathToEntrance.Count > 0 ? ", +path" : "")}");
+                    ImGuiEx.Text(TcLoc.T($"W{fc.Ward + 1}, P{fc.Plot + 1}{(fc.PathToEntrance.Count > 0 ? ", +path" : "")}"));
                     ImGui.TableNextColumn();
                     if(ImGuiEx.IconButton((FontAwesomeIcon)'\ue50b', "DeleFc", enabled: ImGuiEx.Ctrl))
                     {
                         new TickScheduler(() => C.HousePathDatas.RemoveAll(z => !z.IsPrivate && z.CID == charaData.CID));
                     }
-                    ImGuiEx.Tooltip("Remove FC house registration. Hold CTRL and click.");
+                    ImGuiEx.Tooltip(TcLoc.T("Remove FC house registration. Hold CTRL and click."));
                     if(fc.PathToEntrance.Count > 0)
                     {
                         ImGui.SameLine();
@@ -143,30 +143,30 @@ public static unsafe class UIHouseReg
                         {
                             fc.PathToEntrance.Clear();
                         }
-                        ImGuiEx.Tooltip("Remove path to FC house. Hold CTRL and click.");
+                        ImGuiEx.Tooltip(TcLoc.T("Remove path to FC house. Hold CTRL and click."));
                     }
                 }
                 else
                 {
-                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, "Not registered");
+                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, TcLoc.T("Not registered"));
                     ImGui.TableNextColumn();
                 }
 
                 ImGui.TableNextColumn();
                 if(fc == null || fc.PathToWorkshop.Count == 0)
                 {
-                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, "Not registered");
+                    ImGuiEx.TextV(ImGuiColors.DalamudGrey3, TcLoc.T("Not registered"));
                     ImGui.TableNextColumn();
                 }
                 else
                 {
-                    ImGuiEx.TextV($"{fc.PathToWorkshop.Count} points");
+                    ImGuiEx.TextV(TcLoc.T($"{fc.PathToWorkshop.Count} points"));
                     ImGui.TableNextColumn();
                     if(ImGuiEx.IconButton((FontAwesomeIcon)'\ue566', "DeleFcWorkshopPath", enabled: ImGuiEx.Ctrl))
                     {
                         fc.PathToWorkshop.Clear();
                     }
-                    ImGuiEx.Tooltip("Remove path to workshop. Hold CTRL and click.");
+                    ImGuiEx.Tooltip(TcLoc.T("Remove path to workshop. Hold CTRL and click."));
                 }
 
                 ImGui.TableNextColumn();
@@ -177,7 +177,7 @@ public static unsafe class UIHouseReg
                     {
                         Copy(EzConfig.DefaultSerializationFactory.Serialize(fc)!);
                     }
-                    ImGuiEx.Tooltip("Copy free company registration data to clipboard");
+                    ImGuiEx.Tooltip(TcLoc.T("Copy free company registration data to clipboard"));
                     ImGui.SameLine();
                 }
 
@@ -186,7 +186,7 @@ public static unsafe class UIHouseReg
                 {
                     ImportFromClipboard(charaData.CID, false);
                 }
-                ImGuiEx.Tooltip("Paste free company registration data from clipboard");
+                ImGuiEx.Tooltip(TcLoc.T("Paste free company registration data from clipboard"));
                 ImGui.PopID();
             }
 
@@ -255,7 +255,7 @@ public static unsafe class UIHouseReg
         {
             if(C.HousePathDatas.TryGetFirst(x => x.ResidentialDistrict == kind && x.Ward == ward && x.Plot == plot, out var regData))
             {
-                ImGuiEx.TextWrapped($"This house is already registered as {(regData.IsPrivate ? "private house" : "FC house")} for character {Utils.GetCharaName(regData.CID)} and can not be registered as a custom house.");
+                ImGuiEx.TextWrapped(TcLoc.T($"This house is already registered as {(regData.IsPrivate ? "private house" : "FC house")} for character {Utils.GetCharaName(regData.CID)} and can not be registered as a custom house."));
             }
             else
             {
@@ -278,14 +278,14 @@ public static unsafe class UIHouseReg
                     {
                         new TickScheduler(() => C.CustomHousePathDatas.Remove(data));
                     }
-                    ImGuiEx.Tooltip("Hold CTRL and click");
+                    ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
                     DrawHousingData_DrawPath(data, false, kind, ward, plot);
                 }
             }
         }
         else
         {
-            ImGuiEx.TextWrapped($"Please navigate to the plot to register it as custom house. Registering custom house will allow it's path to be used for shared estate teleports and address book teleports.");
+            ImGuiEx.TextWrapped(TcLoc.T($"Please navigate to the plot to register it as custom house. Registering custom house will allow it's path to be used for shared estate teleports and address book teleports."));
         }
     }
 
@@ -294,10 +294,10 @@ public static unsafe class UIHouseReg
         var plotDataAvailable = TryGetCurrentPlotInfo(out var kind, out var ward, out var plot);
         if(data == null)
         {
-            ImGuiEx.Text($"No data found. ");
+            ImGuiEx.Text(TcLoc.T($"No data found. "));
             if(plotDataAvailable && Player.IsInHomeWorld)
             {
-                if(ImGui.Button($"Register {kind.GetName()}, ward {ward + 1}, plot {plot + 1} as {(isPrivate ? "private" : "free company")} house."))
+                if(ImGui.Button(TcLoc.L($"Register {kind.GetName()}, ward {ward + 1}, plot {plot + 1} as {(isPrivate ? "private" : "free company")} house.")))
                 {
                     var newData = new HousePathData()
                     {
@@ -313,19 +313,19 @@ public static unsafe class UIHouseReg
             }
             else
             {
-                ImGuiEx.Text($"Go to your plot to register the data.");
+                ImGuiEx.Text(TcLoc.T($"Go to your plot to register the data."));
             }
         }
         else
         {
-            ImGuiEx.TextWrapped(ImGuiColors.ParsedGreen, $"{data.ResidentialDistrict.GetName()}, Ward {data.Ward + 1}, Plot {data.Plot + 1} is registered as {(data.IsPrivate ? "private" : "free company")} house.");
+            ImGuiEx.TextWrapped(ImGuiColors.ParsedGreen, TcLoc.T($"{data.ResidentialDistrict.GetName()}, Ward {data.Ward + 1}, Plot {data.Plot + 1} is registered as {(data.IsPrivate ? "private" : "free company")} house."));
             if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Trash, "Remove registration", ImGuiEx.Ctrl))
             {
                 C.HousePathDatas.Remove(data);
                 EzConfig.Save();
             }
-            ImGuiEx.Tooltip("Hold CTRL and click");
-            ImGui.Checkbox("Override teleport behavior", ref data.EnableHouseEnterModeOverride);
+            ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
+            ImGui.Checkbox(TcLoc.L("Override teleport behavior"), ref data.EnableHouseEnterModeOverride);
             if(data.EnableHouseEnterModeOverride)
             {
                 ImGui.SameLine();
@@ -344,10 +344,10 @@ public static unsafe class UIHouseReg
             {
                 var path = data.PathToEntrance;
                 new NuiBuilder()
-                    .Section("Path to house")
+                    .Section(TcLoc.T("Path to house"))
                     .Widget(() =>
                     {
-                        ImGuiEx.TextWrapped($"Create path from plot entrance to house entrance. A path should have it's first point slightly inside your plot to which you can run in a straight line after teleporting and last point next to house entrance from where you can enter the house.");
+                        ImGuiEx.TextWrapped(TcLoc.T($"Create path from plot entrance to house entrance. A path should have it's first point slightly inside your plot to which you can run in a straight line after teleporting and last point next to house entrance from where you can enter the house."));
 
                         ImGui.PushID($"path{isPrivate}");
                         DrawPathEditor(path, data);
@@ -359,10 +359,10 @@ public static unsafe class UIHouseReg
             {
                 var path = data.PathToWorkshop;
                 new NuiBuilder()
-                    .Section("Path to workshop")
+                    .Section(TcLoc.T("Path to workshop"))
                     .Widget(() =>
                     {
-                        ImGuiEx.TextWrapped($"Create path from house entrance to workshop/private chambers entrance.");
+                        ImGuiEx.TextWrapped(TcLoc.T($"Create path from house entrance to workshop/private chambers entrance."));
 
                         ImGui.PushID($"workshop");
                         DrawPathEditor(path, data);
@@ -372,12 +372,12 @@ public static unsafe class UIHouseReg
             }
             else
             {
-                ImGuiEx.TextWrapped("Go to registered plot to edit path");
+                ImGuiEx.TextWrapped(TcLoc.T("Go to registered plot to edit path"));
             }
         }
         else
         {
-            ImGuiEx.TextWrapped("Go to registered plot to edit path");
+            ImGuiEx.TextWrapped(TcLoc.T("Go to registered plot to edit path"));
         }
     }
 
@@ -385,7 +385,7 @@ public static unsafe class UIHouseReg
     {
         if(!TerritoryWatcher.IsDataReliable())
         {
-            ImGuiEx.Text(EColor.RedBright, $"You can not edit house path right now. \nPlease exit and enter your house.");
+            ImGuiEx.Text(EColor.RedBright, TcLoc.T($"You can not edit house path right now. \nPlease exit and enter your house."));
             return;
         }
         if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Plus, "Add to the end of the list"))
@@ -429,7 +429,7 @@ public static unsafe class UIHouseReg
         {
             ImGui.TableSetupColumn("##num");
             ImGui.TableSetupColumn("##move");
-            ImGui.TableSetupColumn("Coords", ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(TcLoc.L("Coords"), ImGuiTableColumnFlags.WidthStretch);
             ImGui.TableSetupColumn("##control");
             ImGui.TableHeadersRow();
 
@@ -437,7 +437,7 @@ public static unsafe class UIHouseReg
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
-            ImGuiEx.Text($"Entrance to plot");
+            ImGuiEx.Text(TcLoc.T($"Entrance to plot"));
 
             for(var i = 0; i < path.Count; i++)
             {
@@ -467,7 +467,7 @@ public static unsafe class UIHouseReg
                     var toRem = i;
                     new TickScheduler(() => path.RemoveAt(toRem));
                 }
-                ImGuiEx.Tooltip("Hold CTRL and click");
+                ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
                 Visualise();
                 ImGui.PopID();
 
@@ -489,7 +489,7 @@ public static unsafe class UIHouseReg
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
             ImGui.TableNextColumn();
-            ImGuiEx.Text($"Entrance to the house");
+            ImGuiEx.Text(TcLoc.T($"Entrance to the house"));
 
             ImGui.EndTable();
         }

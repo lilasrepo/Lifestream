@@ -224,13 +224,13 @@ public unsafe class SearchHelperOverlay : Window
         if(FilteredSuggestions.Count == 0)
         {
             ImGui.PushStyleColor(ImGuiCol.Text, 0xFF808080);
-            ImGui.Text("No matching commands found");
+            ImGui.Text(TcLoc.T("No matching commands found"));
             ImGui.PopStyleColor();
             return;
         }
 
         ImGui.PushStyleColor(ImGuiCol.Text, 0xFFFFFFFF);
-        ImGui.Text($"Lifestream Commands{(string.IsNullOrEmpty(FilterText) ? "" : $" matching '{FilterText}'")}:");
+        ImGui.Text(TcLoc.T($"Lifestream Commands{(string.IsNullOrEmpty(FilterText) ? "" : $" matching '{FilterText}'")}:"));
         ImGui.PopStyleColor();
         ImGui.Separator();
 
@@ -291,7 +291,7 @@ public unsafe class SearchHelperOverlay : Window
 
         ImGui.Separator();
         ImGui.PushStyleColor(ImGuiCol.Text, 0xFF808080);
-        ImGui.Text("Click or Ctrl+1-9 to complete");
+        ImGui.Text(TcLoc.T("Click or Ctrl+1-9 to complete"));
         ImGui.PopStyleColor();
         WindowSize = ImGui.GetWindowSize();
     }

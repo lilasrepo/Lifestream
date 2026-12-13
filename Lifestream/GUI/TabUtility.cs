@@ -18,13 +18,13 @@ public static class TabUtility
     public static void Draw()
     {
         new NuiBuilder()
-            .Section("Shutdown game upon arriving to the world")
+            .Section(TcLoc.T("Shutdown game upon arriving to the world"))
             .Widget(() =>
             {
                 ImGuiEx.SetNextItemFullWidth();
                 WorldSelector.Draw(ref TargetWorldID);
             })
-            .Section("Import house listings from PaissaDB")
+            .Section(TcLoc.T("Import house listings from PaissaDB"))
             .Widget(() =>
             {
                 ImGuiEx.SetNextItemFullWidth();

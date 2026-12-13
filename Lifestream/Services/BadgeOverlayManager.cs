@@ -50,7 +50,7 @@ public class BadgeOverlayManager : IDisposable
         InstanceBadge = new BadgeDefinition()
         {
             Id = "instance",
-            Text = "Instance",
+            Text = TcLoc.T("Instance"),
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
@@ -99,7 +99,7 @@ public class BadgeOverlayManager : IDisposable
         WorldBadge = new BadgeDefinition()
         {
             Id = "world",
-            Text = "World",
+            Text = TcLoc.T("World"),
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
@@ -168,7 +168,7 @@ public class BadgeOverlayManager : IDisposable
         AethernetBadge = new BadgeDefinition()
         {
             Id = "aethernet",
-            Text = "Aethernet",
+            Text = TcLoc.T("Aethernet"),
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
@@ -185,7 +185,7 @@ public class BadgeOverlayManager : IDisposable
         CosmicPlanetBadge = new BadgeDefinition()
         {
             Id = "cosmicplanet",
-            Text = "Planet",
+            Text = TcLoc.T("Planet"),
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
@@ -202,7 +202,7 @@ public class BadgeOverlayManager : IDisposable
         WardBadge = new BadgeDefinition()
         {
             Id = "ward",
-            Text = "Housing",
+            Text = TcLoc.T("Housing"),
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {

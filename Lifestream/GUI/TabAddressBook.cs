@@ -57,7 +57,7 @@ public static unsafe class TabAddressBook
                 {
                     selector.SelectByValue(value);
                 }
-                ImGuiEx.TextWrapped($"To begin, select an address book to use.");
+                ImGuiEx.TextWrapped(TcLoc.T($"To begin, select an address book to use."));
             }
         }
         ImGui.EndChild();
@@ -146,25 +146,25 @@ public static unsafe class TabAddressBook
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(100f.Scale());
                 ImGuiEx.EnumCombo("##sort", ref book.SortMode, SortModeNames);
-                ImGuiEx.Tooltip($"Select sort mode for this address book");
+                ImGuiEx.Tooltip(TcLoc.T($"Select sort mode for this address book"));
                 ImGui.SameLine();
-                if(ImGui.Checkbox($"Default", ref book.IsDefault))
+                if(ImGui.Checkbox(TcLoc.L($"Default"), ref book.IsDefault))
                 {
                     if(book.IsDefault)
                     {
                         C.AddressBookFolders.Where(z => z != book).Each(z => z.IsDefault = false);
                     }
                 }
-                ImGuiEx.Tooltip($"Default book automatically opens when you open plugin first time in a game session.");
+                ImGuiEx.Tooltip(TcLoc.T($"Default book automatically opens when you open plugin first time in a game session."));
             });
         }
 
         if(ImGui.BeginTable($"##addressbook", 4, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.SizingFixedFit))
         {
-            ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn("World");
-            ImGui.TableSetupColumn("Ward");
-            ImGui.TableSetupColumn("Plot");
+            ImGui.TableSetupColumn(TcLoc.L("Name"), ImGuiTableColumnFlags.WidthStretch);
+            ImGui.TableSetupColumn(TcLoc.L("World"));
+            ImGui.TableSetupColumn(TcLoc.L("Ward"));
+            ImGui.TableSetupColumn(TcLoc.L("Plot"));
             List<(Vector2 RowPos, Action AcceptDraw)> MoveCommands = [];
             ImGui.TableHeadersRow();
 
@@ -211,24 +211,24 @@ public static unsafe class TabAddressBook
                 }
                 if(ImGui.BeginPopup($"ABMenu {entry.GUID}"))
                 {
-                    if(ImGui.MenuItem("Copy chat-friendly name to clipboard"))
+                    if(ImGui.MenuItem(TcLoc.L("Copy chat-friendly name to clipboard")))
                     {
                         Copy(entry.GetAddressString());
                     }
                     ImGui.Separator();
-                    if(ImGui.MenuItem("Export to Clipboard"))
+                    if(ImGui.MenuItem(TcLoc.L("Export to Clipboard")))
                     {
                         Copy(EzConfig.DefaultSerializationFactory.Serialize(entry, false));
                     }
                     if(entry.Alias != "")
                     {
-                        ImGui.MenuItem($"Enable Alias: {entry.Alias}", "", ref entry.AliasEnabled);
+                        ImGui.MenuItem(TcLoc.L($"Enable Alias: {entry.Alias}"), "", ref entry.AliasEnabled);
                     }
-                    if(ImGui.MenuItem("Edit..."))
+                    if(ImGui.MenuItem(TcLoc.L("Edit...")))
                     {
                         InputWardDetailDialog.Entry = entry;
                     }
-                    if(ImGui.MenuItem("Delete"))
+                    if(ImGui.MenuItem(TcLoc.L("Delete")))
                     {
                         if(ImGuiEx.Ctrl)
                         {
@@ -239,7 +239,7 @@ public static unsafe class TabAddressBook
                             Svc.Toasts.ShowError($"Hold CTRL and click to delete an entry");
                         }
                     }
-                    ImGuiEx.Tooltip($"Hold CTRL and click to delete");
+                    ImGuiEx.Tooltip(TcLoc.T($"Hold CTRL and click to delete"));
                     ImGui.EndPopup();
                 }
                 if(ImGui.BeginDragDropSource())
@@ -249,11 +249,11 @@ public static unsafe class TabAddressBook
                     InternalLog.Verbose($"DragDropSource = {entry.GUID}");
                     if(book.SortMode == SortMode.Manual)
                     {
-                        ImGui.SetTooltip("Reorder or move to other folder");
+                        ImGui.SetTooltip(TcLoc.T("Reorder or move to other folder"));
                     }
                     else
                     {
-                        ImGui.SetTooltip("Move to other folder");
+                        ImGui.SetTooltip(TcLoc.T("Move to other folder"));
                     }
                     ImGui.EndDragDropSource();
                 }
@@ -330,7 +330,7 @@ public static unsafe class TabAddressBook
                 if(entry.PropertyType == PropertyType.House)
                 {
                     ImGuiEx.Text(Colors.TabGreen, Lang.SymbolPlot);
-                    ImGuiEx.Tooltip("Plot");
+                    ImGuiEx.Tooltip(TcLoc.T("Plot"));
                     ImGui.SameLine(0, 0);
                     ImGuiEx.Text($"{entry.Plot.FancyDigits()}");
                 }
@@ -339,12 +339,12 @@ public static unsafe class TabAddressBook
                     if(!entry.ApartmentSubdivision)
                     {
                         ImGuiEx.Text(Colors.TabYellow, Lang.SymbolApartment);
-                        ImGuiEx.Tooltip("Apartment");
+                        ImGuiEx.Tooltip(TcLoc.T("Apartment"));
                     }
                     else
                     {
                         ImGuiEx.Text(Colors.TabYellow, Lang.SymbolSubdivision);
-                        ImGuiEx.Tooltip("Subdivision Apartment");
+                        ImGuiEx.Tooltip(TcLoc.T("Subdivision Apartment"));
                     }
                     ImGui.SameLine(0, 0);
                     ImGuiEx.Text($"{entry.Apartment.FancyDigits()}");

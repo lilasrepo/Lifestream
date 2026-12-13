@@ -62,7 +62,7 @@ public static class TabMultipath
                 new TickScheduler(() => C.MultiPathes.Remove(Selected));
                 Selected = null;
             }
-            ImGuiEx.Tooltip("Hold CTRL and click");
+            ImGuiEx.Tooltip(TcLoc.T("Hold CTRL and click"));
             ImGui.SameLine();
             if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Copy, "Copy"))
             {
@@ -71,7 +71,7 @@ public static class TabMultipath
             var currentPath = Selected?.Entries.FirstOrDefault(x => x.Territory == P.Territory);
             if(currentPath == null)
             {
-                if(ImGui.Button($"Create for {ExcelTerritoryHelper.GetName(P.Territory)}"))
+                if(ImGui.Button(TcLoc.L($"Create for {ExcelTerritoryHelper.GetName(P.Territory)}")))
                 {
                     Selected.Entries.Add(new() { Territory = P.Territory });
                 }
@@ -99,14 +99,14 @@ public static class TabMultipath
                     Cursor = 0;
                 }
                 ImGui.SameLine();
-                ImGui.Checkbox("Sprint", ref currentPath.Sprint);
+                ImGui.Checkbox(TcLoc.L("Sprint"), ref currentPath.Sprint);
                 ImGui.SameLine();
-                ImGui.Checkbox("Edit", ref EditMode);
+                ImGui.Checkbox(TcLoc.L("Edit"), ref EditMode);
                 if(ImGui.BeginTable("Multipath", 3, ImGuiTableFlags.SizingFixedFit))
                 {
-                    ImGui.TableSetupColumn("Sort");
-                    ImGui.TableSetupColumn("Point", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("Control");
+                    ImGui.TableSetupColumn(TcLoc.L("Sort"));
+                    ImGui.TableSetupColumn(TcLoc.L("Point"), ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn(TcLoc.L("Control"));
                     for(var i = 0; i < currentPath.Points.Count; i++)
                     {
                         var x = currentPath.Points[i];

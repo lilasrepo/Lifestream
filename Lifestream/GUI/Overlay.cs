@@ -326,19 +326,19 @@ public class Overlay : Window
         }
         if(ImGui.BeginPopup($"LifestreamPopup{x.ID}"))
         {
-            if(ImGuiEx.CollectionCheckbox("Favorite", x.ID, C.Favorites))
+            if(ImGuiEx.CollectionCheckbox(TcLoc.L("Favorite"), x.ID, C.Favorites))
             {
                 PluginLog.Debug($"Rebuilding data store");
                 S.Data.DataStore = new();
                 EzConfig.Save();
             }
-            if(ImGuiEx.CollectionCheckbox("Hidden", x.ID, C.Hidden))
+            if(ImGuiEx.CollectionCheckbox(TcLoc.L("Hidden"), x.ID, C.Hidden))
             {
                 EzConfig.Save();
             }
 
             var newName = C.Renames.TryGetValue(x.ID, out var value) ? value : "";
-            ImGuiEx.Text($"Rename:");
+            ImGuiEx.Text(TcLoc.T($"Rename:"));
             ImGui.SetNextItemWidth(200f.Scale());
             if(ImGui.InputText($"##LifestreamRename", ref newName, 100))
             {

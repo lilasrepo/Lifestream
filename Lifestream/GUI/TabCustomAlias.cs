@@ -32,7 +32,7 @@ public static class TabCustomAlias
             }
             else
             {
-                ImGuiEx.TextWrapped($"To begin, select an alias you want to edit or create a new one.");
+                ImGuiEx.TextWrapped(TcLoc.T($"To begin, select an alias you want to edit or create a new one."));
             }
         }
         ImGui.EndChild();
@@ -69,16 +69,16 @@ public static class TabCustomAlias
         if(!selected.Enabled) ImGui.BeginDisabled();
         ImGui.InputText($"##Alias", ref selected.Alias, 50);
         if(!selected.Enabled) ImGui.EndDisabled();
-        ImGuiEx.Tooltip("Enabled");
+        ImGuiEx.Tooltip(TcLoc.T("Enabled"));
         ImGui.SameLine();
-        ImGuiEx.HelpMarker($"Will be available via \"/li {selected.Alias}\" command");
+        ImGuiEx.HelpMarker(TcLoc.T($"Will be available via \"/li {selected.Alias}\" command"));
         ImGui.SameLine();
         if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Play, "Run", enabled: !Utils.IsBusy()))
         {
             selected.Enqueue();
         }
         ImGui.SameLine();
-        ImGuiEx.Text("Visualisation:");
+        ImGuiEx.Text(TcLoc.T("Visualisation:"));
         ImGuiEx.PluginAvailabilityIndicator([new("Splatoon")]);
         DragDrop.Begin();
         var cursor = ImGui.GetCursorPos();
@@ -132,7 +132,7 @@ public static class TabCustomAlias
                                 });
                             });
                         }
-                        ImGuiEx.Tooltip($"Create move command after this command with player's position and territory");
+                        ImGuiEx.Tooltip(TcLoc.T($"Create move command after this command with player's position and territory"));
                         ImGui.SameLine();
                     }
                     else
@@ -148,7 +148,7 @@ public static class TabCustomAlias
                     {
                         selected.Commands.Add(selectedCommand.DSFClone());
                     }
-                    ImGuiEx.Tooltip("Clone this command and put it to the end of the list");
+                    ImGuiEx.Tooltip(TcLoc.T("Clone this command and put it to the end of the list"));
                 });
 
                 ImGuiEx.TreeNodeCollapsingHeader($"Command {selectedCommandIndex + 1}: {selectedCommand.Kind.ToString().Replace('_', ' ')}{GetExtraText(selectedCommand)}###{selectedCommand.ID}", () => DrawCommand(selectedCommand, selected, selectedCommandIndex), ImGuiTreeNodeFlags.CollapsingHeader);
@@ -292,7 +292,7 @@ public static class TabCustomAlias
         {
             new TickScheduler(() => selected.Commands.Remove(command));
         }
-        ImGuiEx.Tooltip("Press CTRL and click");
+        ImGuiEx.Tooltip(TcLoc.T("Press CTRL and click"));
 
         ImGui.SameLine();
         if(ImGuiEx.IconButtonWithText(FontAwesomeIcon.Play, "Run", enabled: !Utils.IsBusy()))
@@ -307,14 +307,14 @@ public static class TabCustomAlias
 
         ImGui.Separator();
         ImGui.SetNextItemWidth(150f.Scale());
-        ImGuiEx.EnumCombo("Alias kind", ref command.Kind, valuesList:[..Enum.GetValues<CustomAliasKind>().OrderBy(x => x.ToString())]);
+        ImGuiEx.EnumCombo(TcLoc.L("Alias kind"), ref command.Kind, valuesList:[..Enum.GetValues<CustomAliasKind>().OrderBy(x => x.ToString())]);
 
         if(command.Kind == CustomAliasKind.Teleport_to_Aetheryte)
         {
             ImGui.SetNextItemWidth(150f.Scale());
             ImGuiEx.Combo("Select aetheryte to teleport to", ref command.Aetheryte, Aetherytes, names: AetherytePlaceNames);
             ImGui.SetNextItemWidth(60f.Scale());
-            ImGui.DragFloat("Skip teleport if already at aetheryte within this range", ref command.SkipTeleport, 0.01f);
+            ImGui.DragFloat(TcLoc.L("Skip teleport if already at aetheryte within this range"), ref command.SkipTeleport, 0.01f);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Move_to_point, CustomAliasKind.Navmesh_to_point))
@@ -325,7 +325,7 @@ public static class TabCustomAlias
             ImGui.SameLine(0, 1);
             ImGui.SetNextItemWidth(50f.Scale());
             ImGuiEx.SliderFloat($"##scatter", ref command.Scatter, 0f, 2f);
-            ImGuiEx.Tooltip("Scatter. Double-click to input manually.");
+            ImGuiEx.Tooltip(TcLoc.T("Scatter. Double-click to input manually."));
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Move_to_point))
@@ -336,7 +336,7 @@ public static class TabCustomAlias
         if(command.Kind.EqualsAny(CustomAliasKind.Move_to_point, CustomAliasKind.Navmesh_to_point, CustomAliasKind.Circular_movement))
         {
             ImGui.SetNextItemWidth(150f.Scale());
-            if(ImGui.BeginCombo("Restrict movement to zone", command.Territory == 0 ? "No Restriction" : ExcelTerritoryHelper.GetName(command.Territory)))
+            if(ImGui.BeginCombo(TcLoc.L("Restrict movement to zone"), command.Territory == 0 ? "No Restriction" : ExcelTerritoryHelper.GetName(command.Territory)))
             {
                 _ = new TerritorySelector((TerritorySelector sel, uint territory) =>
                 {
@@ -354,32 +354,32 @@ public static class TabCustomAlias
             {
                 command.Territory = 0;
             }
-            ImGuiEx.Tooltip("Remove Requirement");
+            ImGuiEx.Tooltip(TcLoc.T("Remove Requirement"));
             ImGui.SameLine(0, 1);
             if(ImGuiEx.IconButton(FontAwesomeIcon.MapPin, enabled: Player.Available))
             {
                 command.Territory = Player.Territory;
             }
             ImGui.SameLine(0, 1);
-            ImGuiEx.Tooltip($"Set to {ExcelTerritoryHelper.GetName(Player.Territory)}");
+            ImGuiEx.Tooltip(TcLoc.T($"Set to {ExcelTerritoryHelper.GetName(Player.Territory)}"));
             if(ImGuiEx.IconButton(FontAwesomeIcon.ArrowDownUpAcrossLine))
             {
                 ImGui.OpenPopup("SpreadTerritory");
             }
-            ImGuiEx.Tooltip("Copy this property to adjacent commands...");
+            ImGuiEx.Tooltip(TcLoc.T("Copy this property to adjacent commands..."));
             if(ImGui.BeginPopup("SpreadTerritory"))
             {
-                ImGuiEx.Text($"Copy territory requirement:\n{ExcelTerritoryHelper.GetName(command.Territory)}");
-                ImGuiEx.TextV("Up or down until command number:");
+                ImGuiEx.Text(TcLoc.T($"Copy territory requirement:\n{ExcelTerritoryHelper.GetName(command.Territory)}"));
+                ImGuiEx.TextV(TcLoc.T("Up or down until command number:"));
                 ImGui.SetNextItemWidth(150f.Scale());
                 int cmdNum = 0; ImGui.InputInt("##cmdNum", ref cmdNum); // API12: ImGuiEx.FilteringInputInt walk-back gap
                 ImGui.SameLine();
-                if(ImGui.Button("OK"))
+                if(ImGui.Button(TcLoc.L("OK")))
                 {
                     selected.CopyTerritoryRange(index, cmdNum);
                     ImGui.CloseCurrentPopup();
                 }
-                if(ImGui.Selectable("To all the commands within this alias"))
+                if(ImGui.Selectable(TcLoc.L("To all the commands within this alias")))
                 {
                     selected.Commands.Each(x => x.Territory = command.Territory);
                 }
@@ -392,7 +392,7 @@ public static class TabCustomAlias
         {
             ImGui.SameLine(0, 1);
             ImGuiEx.ButtonCheckbox(FontAwesomeIcon.FastForward, ref command.UseTA, EColor.Green);
-            ImGuiEx.Tooltip("Use TextAdvance for movement. Flight settings are inherited from TextAdvance.");
+            ImGuiEx.Tooltip(TcLoc.T("Use TextAdvance for movement. Flight settings are inherited from TextAdvance."));
             if(!command.UseTA)
             {
                 drawFlight();
@@ -403,7 +403,7 @@ public static class TabCustomAlias
         {
             if(command.ExtraPoints.Count > 0)
             {
-                ImGuiEx.Text("Extra Points:");
+                ImGuiEx.Text(TcLoc.T("Extra Points:"));
             }
             ImGui.Indent();
             for(var i = 0; i < command.ExtraPoints.Count; i++)
@@ -429,14 +429,14 @@ public static class TabCustomAlias
             {
                 command.ExtraPoints.Add(new());
             }
-            ImGuiEx.Tooltip("Random point will be selected. Scatter will remain the same across all points.");
+            ImGuiEx.Tooltip(TcLoc.T("Random point will be selected. Scatter will remain the same across all points."));
         }
 
         void drawFlight()
         {
             ImGui.SameLine(0, 1);
             ImGuiEx.ButtonCheckbox(FontAwesomeIcon.Plane, ref command.UseFlight, EColor.Green);
-            ImGuiEx.Tooltip("Fly for movement. Don't forget to use \"Mount Up\" command before. ");
+            ImGuiEx.Tooltip(TcLoc.T("Fly for movement. Don't forget to use \"Mount Up\" command before. "));
         }
 
         if(command.Kind == CustomAliasKind.Change_world)
@@ -444,17 +444,17 @@ public static class TabCustomAlias
             ImGui.SetNextItemWidth(150f.Scale());
             WorldSelector.Instance.Draw(ref command.World);
             ImGui.SameLine();
-            ImGuiEx.Text("Select world");
+            ImGuiEx.Text(TcLoc.T("Select world"));
         }
 
         if(command.Kind == CustomAliasKind.Use_Aethernet)
         {
             ImGui.SetNextItemWidth(150f.Scale());
-            if(ImGui.BeginCombo("Select aethernet shard to teleport to", command.Aetheryte == 0 ? "- Not selected -" : Utils.KnownAetherytes.SafeSelect(command.Aetheryte, command.Aetheryte.ToString()), ImGuiComboFlags.HeightLarge))
+            if(ImGui.BeginCombo(TcLoc.L("Select aethernet shard to teleport to"), command.Aetheryte == 0 ? "- Not selected -" : Utils.KnownAetherytes.SafeSelect(command.Aetheryte, command.Aetheryte.ToString()), ImGuiComboFlags.HeightLarge))
             {
                 ref var filter = ref Ref<string>.Get($"Filter{command.ID}");
                 ImGui.SetNextItemWidth(200f);
-                ImGui.InputTextWithHint("##filter", "Filter", ref filter, 50);
+                ImGui.InputTextWithHint("##filter", TcLoc.T("Filter"), ref filter, 50);
                 foreach(var x in Utils.KnownAetherytesByCategories)
                 {
                     bool shouldHide(ref string filter, KeyValuePair<uint, string> v) => filter.Length > 0 && !v.Value.Contains(filter, StringComparison.OrdinalIgnoreCase) && !x.Key.Contains(filter, StringComparison.OrdinalIgnoreCase);
@@ -492,30 +492,30 @@ public static class TabCustomAlias
                 ImGui.TableNextRow();
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Center point: ");
+                ImGuiEx.TextV(TcLoc.T($"Center point: "));
                 ImGui.TableNextColumn();
                 Utils.DrawVector2Selector("center", ref command.CenterPoint);
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Exit point: ");
+                ImGuiEx.TextV(TcLoc.T($"Exit point: "));
                 ImGui.TableNextColumn();
                 Utils.DrawVector3Selector($"exit{command.ID}", ref command.CircularExitPoint);
-                ImGui.Checkbox("Finish by walking to exit point", ref command.WalkToExit);
+                ImGui.Checkbox(TcLoc.L("Finish by walking to exit point"), ref command.WalkToExit);
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Precision: ");
+                ImGuiEx.TextV(TcLoc.T($"Precision: "));
                 ImGui.TableNextColumn();
                 ImGui.SetNextItemWidth(100f.Scale());
                 ImGui.DragFloat("##precision", ref command.Precision.ValidateRange(4f, 100f), 0.01f);
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Tolerance: ");
+                ImGuiEx.TextV(TcLoc.T($"Tolerance: "));
                 ImGui.TableNextColumn();
                 ImGui.SetNextItemWidth(100f.Scale());
                 ImGui.DragInt("##tol", ref command.Tolerance.ValidateRange(1, (int)(command.Precision * 0.75f)), 0.01f);
 
                 ImGui.TableNextColumn();
-                ImGuiEx.TextV($"Distance limit: ");
+                ImGuiEx.TextV(TcLoc.T($"Distance limit: "));
                 ImGui.TableNextColumn();
                 var en = command.Clamp != null;
                 if(ImGui.Checkbox($"##clamp", ref en))
@@ -547,7 +547,7 @@ public static class TabCustomAlias
                     if(Svc.Targets.Target != null)
                     {
                         ImGui.SameLine(0, 1);
-                        ImGuiEx.Text($"To target: {Player.DistanceTo(Svc.Targets.Target):F1}");
+                        ImGuiEx.Text(TcLoc.T($"To target: {Player.DistanceTo(Svc.Targets.Target):F1}"));
                     }
                 }
 
@@ -563,11 +563,11 @@ public static class TabCustomAlias
             {
                 command.DataID = Svc.Targets.Target.DataId;
             }
-            { ImGui.SetNextItemWidth(100f); var _id = command.InteractDistance ?? 0f; if(ImGui.InputFloat("Approach before interacting to this distance", ref _id, 1, 1)) command.InteractDistance = _id; } // API12: ImGuiEx.InputFloat walk-back gap; nullable unwrap
+            { ImGui.SetNextItemWidth(100f); var _id = command.InteractDistance ?? 0f; if(ImGui.InputFloat(TcLoc.L("Approach before interacting to this distance"), ref _id, 1, 1)) command.InteractDistance = _id; } // API12: ImGuiEx.InputFloat walk-back gap; nullable unwrap
         }
         if(command.Kind == CustomAliasKind.Mount_Up)
         {
-            ImGui.Checkbox("Only mount up if enabled in configuration", ref command.MountUpConditional);
+            ImGui.Checkbox(TcLoc.L("Only mount up if enabled in configuration"), ref command.MountUpConditional);
         }
         if(command.Kind.EqualsAny(CustomAliasKind.Select_Yes, CustomAliasKind.Select_List_Option, CustomAliasKind.Close_UI))
         {
@@ -605,64 +605,64 @@ public static class TabCustomAlias
                 }
             }
             // porting-note: walk-back ECommons ImGuiEx.Checkbox takes ref int; use Dalamud ImGui.Checkbox (ref bool)
-            ImGui.Checkbox("Excel text comparison option: only first", ref command.ExcelOnlyFirst);
+            ImGui.Checkbox(TcLoc.L("Excel text comparison option: only first"), ref command.ExcelOnlyFirst);
         }
 
         if(command.Kind.Equals(CustomAliasKind.Close_UI))
         {
-            ImGui.Checkbox("Wait for UI to be open first", ref command.RequireUiOpen);
+            ImGui.Checkbox(TcLoc.L("Wait for UI to be open first"), ref command.RequireUiOpen);
             ImGui.SetNextItemWidth(150f);
             ImGuiEx.SliderIntAsFloat("Timeout, seconds", ref command.Timeout, 2000, 10000);
-            ImGuiEx.Text("Double-click to input custom value");
+            ImGuiEx.Text(TcLoc.T("Double-click to input custom value"));
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Wait))
         {
             ImGui.SetNextItemWidth(150f);
             ImGuiEx.SliderIntAsFloat("Wait time, seconds", ref command.Timeout, 100, 30000);
-            ImGuiEx.Text("Double-click to input custom value");
+            ImGuiEx.Text(TcLoc.T("Double-click to input custom value"));
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Select_Yes, CustomAliasKind.Select_List_Option, CustomAliasKind.Confirm_Contents_Finder))
         {
-            ImGui.Checkbox("Skip on screen fade", ref command.StopOnScreenFade);
+            ImGui.Checkbox(TcLoc.L("Skip on screen fade"), ref command.StopOnScreenFade);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Wait_for_Transition))
         {
-            ImGui.Checkbox("Require territory change", ref command.RequireTerritoryChange);
+            ImGui.Checkbox(TcLoc.L("Require territory change"), ref command.RequireTerritoryChange);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Go_to_House, CustomAliasKind.Go_to_Apartment))
         {
             ImGui.SetNextItemWidth(150);
-            ImGuiEx.EnumCombo("Residential Aetheryte", ref command.ResidentialAetheryte);
+            ImGuiEx.EnumCombo(TcLoc.L("Residential Aetheryte"), ref command.ResidentialAetheryte);
             ImGui.SetNextItemWidth(150);
-            ImGui.InputInt("Ward", ref command.Ward);
+            ImGui.InputInt(TcLoc.L("Ward"), ref command.Ward);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Go_to_House))
         {
             ImGui.SetNextItemWidth(150);
-            ImGui.InputInt("Plot", ref command.PlotOrApartment);
+            ImGui.InputInt(TcLoc.L("Plot"), ref command.PlotOrApartment);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Go_to_Apartment))
         {
             ImGui.SetNextItemWidth(150);
-            ImGui.InputInt("Apartment", ref command.PlotOrApartment);
-            ImGui.Checkbox("Subdivision", ref command.IsSubdivision);
+            ImGui.InputInt(TcLoc.L("Apartment"), ref command.PlotOrApartment);
+            ImGui.Checkbox(TcLoc.L("Subdivision"), ref command.IsSubdivision);
         }
 
         if(command.Kind.EqualsAny(CustomAliasKind.Use_Plugin_Command, CustomAliasKind.Send_Message))
         {
             if(command.Kind == CustomAliasKind.Use_Plugin_Command)
             {
-                ImGuiEx.TextWrapped($"This command will not be sent to server and will only be processed if you have appropriate plugin installed.");
+                ImGuiEx.TextWrapped(TcLoc.T($"This command will not be sent to server and will only be processed if you have appropriate plugin installed."));
             }
             else
             {
-                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"This message or command can be sent to server. Consecutive messages are throttled automatically, but direct messages or yells must be spaced out manually with wait commands.");
+                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, TcLoc.T($"This message or command can be sent to server. Consecutive messages are throttled automatically, but direct messages or yells must be spaced out manually with wait commands."));
             }
             ImGuiEx.SetNextItemFullWidth();
             ImGui.InputText("##cmd", ref command.ChatCommand);

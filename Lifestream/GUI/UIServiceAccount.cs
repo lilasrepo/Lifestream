@@ -4,8 +4,8 @@ internal static class UIServiceAccount
 {
     internal static void Draw()
     {
-        ImGuiEx.TextWrapped($"If you own more than 1 service accounts, you must assign each character to the correct service account.\nTo make character appear in this list, please log into it.");
-        ImGui.Checkbox($"Get service account data from AutoRetainer", ref C.UseAutoRetainerAccounts);
+        ImGuiEx.TextWrapped(TcLoc.T($"If you own more than 1 service accounts, you must assign each character to the correct service account.\nTo make character appear in this list, please log into it."));
+        ImGui.Checkbox(TcLoc.L($"Get service account data from AutoRetainer"), ref C.UseAutoRetainerAccounts);
         List<string> ManagedByAR = [];
         if(P.AutoRetainerApi?.Ready == true && C.UseAutoRetainerAccounts)
         {
@@ -22,7 +22,7 @@ internal static class UIServiceAccount
                     {
                         for(var i = 0; i < 10; i++)
                         {
-                            if(ImGui.Selectable($"Service account {i + 1}"))
+                            if(ImGui.Selectable(TcLoc.L($"Service account {i + 1}")))
                             {
                                 C.ServiceAccounts[name] = i;
                                 data.ServiceAccount = i;
@@ -33,7 +33,7 @@ internal static class UIServiceAccount
                         ImGui.EndCombo();
                     }
                     ImGui.SameLine();
-                    ImGuiEx.Text(ImGuiColors.DalamudRed, $"Managed by AutoRetainer");
+                    ImGuiEx.Text(ImGuiColors.DalamudRed, TcLoc.T($"Managed by AutoRetainer"));
                 }
             }
         }
@@ -45,12 +45,12 @@ internal static class UIServiceAccount
             {
                 for(var i = 0; i < 10; i++)
                 {
-                    if(ImGui.Selectable($"Service account {i + 1}")) C.ServiceAccounts[x.Key] = i;
+                    if(ImGui.Selectable(TcLoc.L($"Service account {i + 1}"))) C.ServiceAccounts[x.Key] = i;
                 }
                 ImGui.EndCombo();
             }
             ImGui.SameLine();
-            if(ImGui.Button("Delete"))
+            if(ImGui.Button(TcLoc.L("Delete")))
             {
                 new TickScheduler(() => C.ServiceAccounts.Remove(x.Key));
             }

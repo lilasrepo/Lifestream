@@ -32,7 +32,7 @@ public class SelectWorldWindow : Window
         if(Chara != null && Chara.Contains("@"))
         {
             homeWorld = ExcelWorldHelper.Get(Chara.Split("@")[1]);
-            ImGuiEx.LineCentered("CharaInfo", () => ImGuiEx.Text(ImGuiColors.ParsedOrange, $"Relogging to {Chara} and travelling to:"));
+            ImGuiEx.LineCentered("CharaInfo", () => ImGuiEx.Text(ImGuiColors.ParsedOrange, TcLoc.T($"Relogging to {Chara} and travelling to:")));
             var b = S.Data.DataStore.BuildWorlds(homeWorld?.DataCenter.RowId ?? 0, homeWorld?.RowId ?? 0);
             worlds = b.dcWorlds.Concat(b.worlds).Select(x => ExcelWorldHelper.Get(x)).OrderBy(x => x?.Name.ToString()).ToArray();
         }
@@ -43,7 +43,7 @@ public class SelectWorldWindow : Window
         }
         if(!worlds.Any())
         {
-            ImGuiEx.Text($"No available destinations");
+            ImGuiEx.Text(TcLoc.T($"No available destinations"));
             return;
         }
         var datacenters = worlds.Select(x => x?.DataCenter.RowId).Where(x => x != null).DistinctBy(x => x).OrderBy(x => WorldDCGroupType.Get(x.Value).Region).ToArray();
