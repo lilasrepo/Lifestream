@@ -1,0 +1,16 @@
+{
+  "project": "Lifestream",
+  "hook": {
+    "file": "Lifestream/Lifestream.cs",
+    "after": "public Lifestream(IDalamudPluginInterface pluginInterface)\n    {",
+    "expr": "pluginInterface"
+  },
+  "Punchline": {
+    "en": "A plugin to speed up Aethernet travel and World changing.",
+    "zh": "加快都市傳送網移動與跨界傳送。"
+  },
+  "Description": {
+    "en": "- One click to teleport to any world or aethernet destination\n- Click on aetheryte shards inside zone map to teleport to them",
+    "zh": "- 一鍵傳送到任何伺服器或都市傳送網目的地\n- 在區域地圖上點擊都市傳送網水晶即可傳送"
+  }
+}

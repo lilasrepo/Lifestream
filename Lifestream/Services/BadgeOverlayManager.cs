@@ -19,9 +19,9 @@ namespace Lifestream.Services;
 public class BadgeOverlayManager : IDisposable
 {
     private OverlayManager Overlay;
-    private IFontHandle Font;
-    private IFontHandle BadgeFont;
-    private IFontHandle IconFont;
+    private BadgeFontHandle Font;
+    private BadgeFontHandle BadgeFont;
+    private BadgeFontHandle IconFont;
     private BadgeBar PrimaryBar;
     private BadgeDefinition LoginBadge;
     private BadgeDefinition InstanceBadge;
@@ -31,21 +31,16 @@ public class BadgeOverlayManager : IDisposable
     private BadgeDefinition CosmicPlanetBadge;
     public BadgeOverlayManager()
     {
-        BadgeFont = Svc.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk => tk.AddDalamudDefaultFont(
-            Svc.PluginInterface.UiBuilder.DefaultFontSpec.SizePx * C.BadgeFontSize)));
-        Font = Svc.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk => tk.AddDalamudDefaultFont(
-            Svc.PluginInterface.UiBuilder.DefaultFontSpec.SizePx * C.PopoutFontSize)));
-        IconFont = Svc.PluginInterface.UiBuilder.FontAtlas.NewDelegateFontHandle(e => e.OnPreBuild(tk => tk.AddFontAwesomeIconFont(
-            new()
-            {
-                SizePx = Svc.PluginInterface.UiBuilder.DefaultFontSpec.SizePx * C.PopoutFontSize
-            })));
+        var baseSize = Svc.PluginInterface.UiBuilder.DefaultFontSpec.SizePx;
+        BadgeFont = BadgeFontHandle.Text("Lifestream:Badge", baseSize * C.BadgeFontSize);
+        Font = BadgeFontHandle.Text("Lifestream:Popout", baseSize * C.PopoutFontSize);
+        IconFont = BadgeFontHandle.Icons("Lifestream:PopoutIcons", baseSize * C.PopoutFontSize);
 
         Overlay = new(C.OverlayOptions);
         Overlay.Options.PreDraw = PreDraw;
 
         PrimaryBar = new BadgeBar("MasterBar", C.BadgeBarStyle);
-        PrimaryBar.Style.GetFont = () => BadgeFont;
+        PrimaryBar.Style.GetFont = () => BadgeFont?.Handle;
 
         InstanceBadge = new BadgeDefinition()
         {
@@ -54,7 +49,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = ctx =>
                 {
@@ -103,7 +98,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = ctx =>
                 {
@@ -172,7 +167,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = DrawNormalAethernet,
             },
@@ -189,7 +184,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = DrawCosmicBadge,
             },
@@ -206,7 +201,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition()
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = ctx =>
                 {
@@ -239,7 +234,7 @@ public class BadgeOverlayManager : IDisposable
             Trigger = C.BadgeTriggerMode,
             Popout = new PopoutDefinition
             {
-                GetFont = () => Font,
+                GetFont = () => Font?.Handle,
                 MinWidth = C.OverlayMinWidth,
                 Draw = ctx =>
                 {
@@ -273,7 +268,7 @@ public class BadgeOverlayManager : IDisposable
                             var worlds = datacenter.Value.OrderBy(v => v.Key.Name.ToString());
                             ctx.Selectable($" {regionDefinition.Key} - {datacenter.Key.Name}", () => new PopoutDefinition()
                             {
-                                GetFont = () => Font,
+                                GetFont = () => Font?.Handle,
                                 Draw = child =>
                                 {
                                     foreach(var world in worlds)
@@ -281,7 +276,7 @@ public class BadgeOverlayManager : IDisposable
                                         var charas = world.Value;
                                         child.Selectable($" - {world.Key.Name} -", () => new PopoutDefinition()
                                         {
-                                            GetFont = () => Font,
+                                            GetFont = () => Font?.Handle,
                                             MinWidth = C.OverlayMinWidth,
                                             Draw = child =>
                                             {
@@ -298,7 +293,7 @@ public class BadgeOverlayManager : IDisposable
                                                             ctx.CloseAll();
                                                         }
                                                         ImGui.TableNextColumn();
-                                                        using(var iconFont = IconFont?.Push())
+                                                        using(var iconFont = IconFont?.Handle.Push())
                                                         {
                                                             if(ImGui.Selectable(FontAwesomeIcon.Plane.ToIconString()))
                                                             {

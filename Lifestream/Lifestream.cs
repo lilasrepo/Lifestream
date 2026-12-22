@@ -70,7 +70,7 @@ public unsafe class Lifestream : IDalamudPlugin
     public CharaSelectOverlay CharaSelectOverlay;
 
     public Lifestream(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         P = this;
         ECommonsMain.Init(pluginInterface, this, Module.SplatoonAPI);
         PluginLog.TraceEnabled = false;

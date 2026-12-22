@@ -58,9 +58,8 @@ internal static unsafe partial class Utils
 
     public static bool IsCameraFirstPerson()
     {
-        // B1(api13): Camera.ControlMode / CameraControlMode are absent from CS 6966; report "not first person",
-        // which is the movement/camera behaviour before upstream added this check (d478087).
-        return false;
+        // porting-note(api13): CS 6966 doesn't declare Camera.ControlMode (0x184, 0 = FirstPerson); its neighbours and the struct size match upstream's.
+        return *(int*)((byte*)CameraManager.Instance()->GetActiveCamera() + 0x184) == 0;
     }
 
     public static void EnqueueFriendTeleport(string rem, HouseTeleportTarget? teleportType)
