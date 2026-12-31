@@ -112,7 +112,8 @@ public static unsafe class TaskISShortcut
             P.TaskManager.Enqueue(Utils.WaitForScreen);
             P.TaskManager.Enqueue(() =>
             {
-                if(!(Svc.PluginInterface.InstalledPlugins.Any(x => x.InternalName == "vnavmesh" && x.IsLoaded)))
+                // porting-note: MappingTheRealm offers the same calls when vnavmesh is absent, so ask for the call, not the plugin
+                if(!Svc.PluginInterface.GetIpcSubscriber<bool>("vnavmesh.Nav.IsReady").HasFunction)
                 {
                     PluginLog.Warning($"Navmesh not found, will not continue navigation");
                     return null;
