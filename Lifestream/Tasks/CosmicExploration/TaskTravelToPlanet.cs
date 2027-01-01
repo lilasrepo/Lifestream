@@ -75,6 +75,9 @@ public unsafe static class TaskTravelToPlanet
         return null;
     }
 
+    // porting-note(api13): only the first planet is open on TC (7.2 content). Extend when TC opens the next one.
+    public static bool IsOpen(this CosmicPlanet planet) => planet == CosmicPlanet.Sinus_Ardorum;
+
     public static bool IsHere(this CosmicPlanet planet)
     {
         return PlanetTerritory[planet] == Player.Territory;

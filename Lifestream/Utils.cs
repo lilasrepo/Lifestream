@@ -1896,10 +1896,12 @@ internal static unsafe partial class Utils
     internal static AtkUnitBase* GetLogOutYesno()
     {
         var addon = GetSpecificYesno(Svc.Data.GetExcelSheet<Addon>().GetRow(115).Text.GetText());
-        if (addon == null)
+        // porting-note(api13): TC has no Addon row 17531. This runs on every check before the window opens, so a throwing
+        // lookup stopped logout, character change and data center travel.
+        if (addon == null && Svc.Data.GetExcelSheet<Addon>().TryGetRow(17531, out var queueing))
         {
             // version when the local player is currently queueing for a duty
-            addon = GetSpecificYesno(Svc.Data.GetExcelSheet<Addon>().GetRow(17531).Text.GetText());
+            addon = GetSpecificYesno(queueing.Text.GetText());
         }
 
         return addon;

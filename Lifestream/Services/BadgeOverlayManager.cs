@@ -336,7 +336,7 @@ public class BadgeOverlayManager : IDisposable
             foreach(var x in Enum.GetValues<CosmicPlanet>())
             {
                 ImGui.TableNextColumn();
-                if(ImGuiEx.Selectable($"{TaskTravelToPlanet.Names.SafeSelect(x)}##planet", alignment: new(0.5f), enabled:!x.IsHere()))
+                if(ImGuiEx.Selectable($"{TaskTravelToPlanet.Names.SafeSelect(x)}##planet", alignment: new(0.5f), enabled:x.IsOpen() && !x.IsHere()))
                 {
                     TaskRemoveAfkStatus.Enqueue();
                     TaskTravelToPlanet.Enqueue(x);

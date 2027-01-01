@@ -400,6 +400,11 @@ public unsafe class Lifestream : IDalamudPlugin
                 Notify.Error("Lifestream is busy");
             }
         }
+        // porting-note(api13): not open on TC (7.2 content); upstream's routes would travel and then wait for an NPC that isn't there.
+        else if(arguments.EqualsIgnoreCaseAny("occult", "occult s", "crucible", "keyboard"))
+        {
+            Notify.Error($"/li {arguments}: this content is not open on the Traditional Chinese servers yet");
+        }
         else if(arguments.EqualsIgnoreCase("occult"))
         {
             if(!Utils.IsBusy())
